@@ -3,15 +3,134 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dead Grid: Zombie FPS</title>
+  <title>RoutineOps Weekly Planner</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas id="gameCanvas"></canvas>
-  <div id="helpPanel">
-    <strong>Dead Grid</strong>
-    <span>Click to lock mouse. WASD to move, mouse to aim, hold fire, R to reload.</span>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Routine operations</p>
+        <h1>Weekly Routine Planner</h1>
+        <p class="lede">Schedule recurring daily routines in a clean calendar workspace.</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="button button-ghost" id="resetScheduleButton" type="button">Reset sample week</button>
+        <button class="button button-primary" id="focusTitleButton" type="button">Add routine</button>
+      </div>
+    </header>
+
+    <section class="dashboard-grid" aria-label="Planner overview">
+      <article class="metric-card">
+        <span class="metric-label">Planned hours</span>
+        <strong id="plannedHours">0h</strong>
+        <small>Total scheduled time this week</small>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Routines</span>
+        <strong id="routineCount">0</strong>
+        <small>Blocks across all weekdays</small>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Wellness blocks</span>
+        <strong id="wellnessCount">0</strong>
+        <small>Recovery, exercise, and personal care</small>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Next up</span>
+        <strong id="nextRoutine">--</strong>
+        <small id="nextRoutineMeta">No routine selected</small>
+      </article>
+    </section>
+
+    <main class="planner-layout">
+      <aside class="planner-panel" aria-label="Routine editor">
+        <div class="panel-header">
+          <p class="eyebrow">Create schedule block</p>
+          <h2 id="formHeading">Add a routine</h2>
+        </div>
+
+        <form id="routineForm" class="routine-form">
+          <input id="routineId" type="hidden">
+
+          <label>
+            Routine title
+            <input id="routineTitle" type="text" placeholder="Morning standup, workout, planning..." required>
+          </label>
+
+          <div class="form-row">
+            <label>
+              Day
+              <select id="routineDay" required>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+                <option value="Sunday">Sunday</option>
+              </select>
+            </label>
+            <label>
+              Category
+              <select id="routineCategory" required>
+                <option value="Focus">Focus</option>
+                <option value="Operations">Operations</option>
+                <option value="Wellness">Wellness</option>
+                <option value="Personal">Personal</option>
+                <option value="Learning">Learning</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              Start
+              <input id="routineStart" type="time" value="09:00" required>
+            </label>
+            <label>
+              End
+              <input id="routineEnd" type="time" value="10:00" required>
+            </label>
+          </div>
+
+          <label>
+            Location or context
+            <input id="routineLocation" type="text" placeholder="Office, home, gym, remote">
+          </label>
+
+          <label>
+            Notes
+            <textarea id="routineNotes" rows="4" placeholder="Add preparation notes, agenda, or reminders."></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">Save routine</button>
+            <button class="button button-ghost" id="clearFormButton" type="button">Clear</button>
+          </div>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+      </aside>
+
+      <section class="calendar-card" aria-label="Weekly calendar">
+        <div class="calendar-toolbar">
+          <div>
+            <p class="eyebrow">Calendar view</p>
+            <h2>Daily routine schedule</h2>
+          </div>
+          <div class="view-meta">
+            <span>05:00 - 23:00</span>
+            <span>Local draft saved automatically</span>
+          </div>
+        </div>
+
+        <div class="calendar-scroll">
+          <div class="calendar-grid" id="calendarGrid" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
   </div>
+
   <script src="main.js"></script>
 </body>
 </html>
